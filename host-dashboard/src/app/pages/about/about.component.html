@@ -1,0 +1,68 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>About This Project</h1>
+    <p>Module Federation Dashboard with Angular and React</p>
+  </div>
+
+  <div class="content-card">
+    <h2>What is Module Federation?</h2>
+    <p>
+      Module Federation is a feature in Webpack 5 that enables multiple independent builds to form a single application.
+      These separate builds act like containers and can expose and consume code between each other, allowing for a
+      micro-frontend architecture.
+    </p>
+
+    <h2>Project Architecture</h2>
+    <div class="architecture-section">
+      <div class="arch-item">
+        <h3>Host Application (Angular)</h3>
+        <p>This dashboard serves as the host application, built with Angular 17. It provides the main shell and navigation.</p>
+        <ul>
+          <li>Port: 4200</li>
+          <li>Framework: Angular 17</li>
+          <li>Federation: Native Federation (esbuild)</li>
+        </ul>
+      </div>
+
+      <div class="arch-item">
+        <h3>Remote Application (React)</h3>
+        <p>The ToDo application is a remote built with React. It's independently developed and deployed.</p>
+        <ul>
+          <li>Port: 3001</li>
+          <li>Framework: React 18</li>
+          <li>Federation: Webpack Module Federation</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Key Benefits</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <h4>Independent Development</h4>
+        <p>Teams can work on different parts of the application independently.</p>
+      </div>
+      <div class="benefit-item">
+        <h4>Technology Freedom</h4>
+        <p>Use different frameworks for different parts of your application.</p>
+      </div>
+      <div class="benefit-item">
+        <h4>Scalability</h4>
+        <p>Scale teams and codebases without creating monolithic applications.</p>
+      </div>
+      <div class="benefit-item">
+        <h4>Performance</h4>
+        <p>Load only what you need, when you need it.</p>
+      </div>
+    </div>
+
+    <h2>Technologies Used</h2>
+    <div class="tech-list">
+      <span class="tech-badge">Angular 17</span>
+      <span class="tech-badge">React 18</span>
+      <span class="tech-badge">TypeScript</span>
+      <span class="tech-badge">Webpack 5</span>
+      <span class="tech-badge">Native Federation</span>
+      <span class="tech-badge">CSS3</span>
+    </div>
+  </div>
+</div>

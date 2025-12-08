@@ -1,7 +1,7 @@
 <div class="page-container">
   <div class="page-header">
     <h1>ToDo List</h1>
-    <p>Remote React application loaded via Module Federation</p>
+    <p>Remote React component loaded via Module Federation as Web Component</p>
   </div>
 
   <div class="remote-info">
@@ -11,17 +11,12 @@
         <line x1="12" y1="16" x2="12" y2="12"></line>
         <line x1="12" y1="8" x2="12.01" y2="8"></line>
       </svg>
-      <span>This component is loaded from a separate React application running on port 3001</span>
+      <span>React component wrapped as Web Component • Todos managed by Angular service • Props passed from host</span>
     </div>
   </div>
 
-  <div class="remote-container">
-    <iframe
-      src="http://localhost:3001"
-      class="remote-frame"
-      title="Remote ToDo Application"
-      [class.loading]="isLoading"
-    ></iframe>
+  <div class="remote-container" *ngIf="!hasError">
+    <div #todoContainer [class.loading]="isLoading"></div>
   </div>
 
   <div class="instructions" *ngIf="hasError">

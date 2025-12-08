@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, FormEvent } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useCreateTodo } from '../hooks/useTodos';
 import './CreateTodoPage.css';
 
-const CreateTodoPage = () => {
-  const [text, setText] = useState('');
-  const [error, setError] = useState('');
+const CreateTodoPage: React.FC = () => {
+  const [text, setText] = useState<string>('');
+  const [error, setError] = useState<string>('');
   const navigate = useNavigate();
   const createTodo = useCreateTodo();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setError('');
 
@@ -26,7 +26,7 @@ const CreateTodoPage = () => {
     }
   };
 
-  const handleCancel = () => {
+  const handleCancel = (): void => {
     navigate({ to: '/' });
   };
 
@@ -52,7 +52,7 @@ const CreateTodoPage = () => {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Enter your task here..."
-              rows="4"
+              rows={4}
               className={error ? 'error' : ''}
               disabled={createTodo.isPending}
               autoFocus

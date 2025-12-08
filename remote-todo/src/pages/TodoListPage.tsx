@@ -3,16 +3,16 @@ import { Link } from '@tanstack/react-router';
 import { useTodos, useUpdateTodo, useDeleteTodo } from '../hooks/useTodos';
 import './TodoListPage.css';
 
-const TodoListPage = () => {
+const TodoListPage: React.FC = () => {
   const { data: todos = [], isLoading, error } = useTodos();
   const updateTodo = useUpdateTodo();
   const deleteTodo = useDeleteTodo();
 
-  const toggleTodo = (id, completed) => {
+  const toggleTodo = (id: number, completed: boolean): void => {
     updateTodo.mutate({ id, updates: { completed: !completed } });
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = (id: number): void => {
     deleteTodo.mutate(id);
   };
 
@@ -27,7 +27,9 @@ const TodoListPage = () => {
   if (error) {
     return (
       <div className="todo-container">
-        <div className="error">Error loading todos: {error.message}</div>
+        <div className="error">
+          Error loading todos: {error instanceof Error ? error.message : 'Unknown error'}
+        </div>
       </div>
     );
   }

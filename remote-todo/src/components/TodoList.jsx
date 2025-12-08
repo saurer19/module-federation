@@ -1,34 +1,69 @@
 import React, { useState } from 'react';
 import './TodoList.css';
 
-const TodoList = () => {
-  const [todos, setTodos] = useState([
+/**
+ * TodoList component that accepts todos as props
+ * Can work in controlled mode (with props) or uncontrolled mode (internal state)
+ */
+const TodoList = ({
+  todos: externalTodos,
+  onTodoAdd,
+  onTodoUpdate,
+  onTodoDelete
+}) => {
+  // Internal state for standalone mode
+  const [internalTodos, setInternalTodos] = useState([
     { id: 1, text: 'Learn Module Federation', completed: false },
     { id: 2, text: 'Build a remote app', completed: false },
     { id: 3, text: 'Share components across apps', completed: false },
   ]);
   const [inputValue, setInputValue] = useState('');
 
+  // Use external todos if provided, otherwise use internal state
+  const isControlled = externalTodos !== undefined;
+  const todos = isControlled ? externalTodos : internalTodos;
+
   const addTodo = () => {
     if (inputValue.trim()) {
-      setTodos([
-        ...todos,
-        { id: Date.now(), text: inputValue, completed: false },
-      ]);
+      const newTodo = { id: Date.now(), text: inputValue, completed: false };
+
+      if (isControlled && onTodoAdd) {
+        // Controlled mode - notify parent
+        onTodoAdd(newTodo);
+      } else {
+        // Uncontrolled mode - update internal state
+        setInternalTodos([...internalTodos, newTodo]);
+      }
+
       setInputValue('');
     }
   };
 
   const toggleTodo = (id) => {
-    setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-    );
+    const todo = todos.find(t => t.id === id);
+    if (!todo) return;
+
+    if (isControlled && onTodoUpdate) {
+      // Controlled mode - notify parent
+      onTodoUpdate(id, { completed: !todo.completed });
+    } else {
+      // Uncontrolled mode - update internal state
+      setInternalTodos(
+        internalTodos.map((t) =>
+          t.id === id ? { ...t, completed: !t.completed } : t
+        )
+      );
+    }
   };
 
   const deleteTodo = (id) => {
-    setTodos(todos.filter((todo) => todo.id !== id));
+    if (isControlled && onTodoDelete) {
+      // Controlled mode - notify parent
+      onTodoDelete(id);
+    } else {
+      // Uncontrolled mode - update internal state
+      setInternalTodos(internalTodos.filter((t) => t.id !== id));
+    }
   };
 
   const handleKeyPress = (e) => {

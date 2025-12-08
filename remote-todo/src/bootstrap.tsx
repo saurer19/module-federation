@@ -7,15 +7,30 @@ import { queryClient } from './lib/queryClient';
 import { routeTree } from './routeTree';
 import './styles/app.css';
 
+// Register the Web Component for Module Federation
+import './TodoListWebComponent';
+
 // Create router instance
 const router = createRouter({ routeTree });
 
-const App = () => (
+// Register router for type safety
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
+
+const App: React.FC = () => (
   <QueryClientProvider client={queryClient}>
     <RouterProvider router={router} />
     <ReactQueryDevtools initialIsOpen={false} />
   </QueryClientProvider>
 );
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error('Root element not found');
+}
+
+const root = ReactDOM.createRoot(rootElement);
 root.render(<App />);

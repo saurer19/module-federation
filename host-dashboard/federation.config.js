@@ -2,8 +2,14 @@ const { withNativeFederation, shareAll } = require('@angular-architects/native-f
 
 module.exports = withNativeFederation({
 
+  name: 'hostDashboard',
+
+  exposes: {
+    // Nothing exposed - this app only consumes remotes
+  },
+
   remotes: {
-    'remoteTodo': 'http://localhost:3001/remoteEntry.json',
+    // Dynamic loading in component - Webpack remote incompatible with Native Federation config
   },
 
   shared: {

@@ -1,10 +1,11 @@
 # Remote ToDo - Module Federation
 
-A Module Federation remote application built with React, TanStack Router, and TanStack Query.
+A Module Federation remote application built with **TypeScript**, React, TanStack Router, and TanStack Query.
 
 ## Features
 
 ### Core Features
+- ✅ **TypeScript** - Full type safety with strict mode enabled
 - ✅ **TanStack Router** - Type-safe routing with file-based routing
 - ✅ **TanStack Query** - Server state management with caching and optimistic updates
 - ✅ **Module Federation** - Expose components for consumption by host applications
@@ -20,10 +21,11 @@ A Module Federation remote application built with React, TanStack Router, and Ta
 
 ## Tech Stack
 
+- **TypeScript 5.9** - Static type checking
 - **React 18** - UI library
 - **TanStack Router** - Client-side routing
 - **TanStack Query** - Async state management
-- **Webpack 5** - Module bundler
+- **Webpack 5** - Module bundler with ts-loader
 - **Module Federation** - Micro-frontend architecture
 - **CSS3** - Styling
 

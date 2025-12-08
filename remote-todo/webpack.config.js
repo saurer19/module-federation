@@ -21,12 +21,22 @@ module.exports = {
     clean: true,
   },
   resolve: {
-    extensions: ['.js', '.jsx'],
+    extensions: ['.ts', '.tsx', '.js', '.jsx'],
   },
   module: {
     rules: [
       {
-        test: /\.jsx?$/,
+        test: /\.(ts|tsx)$/,
+        exclude: /node_modules/,
+        use: {
+          loader: 'ts-loader',
+          options: {
+            transpileOnly: true,
+          },
+        },
+      },
+      {
+        test: /\.(js|jsx)$/,
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
@@ -46,7 +56,7 @@ module.exports = {
       name: 'remoteTodo',
       filename: 'remoteEntry.js',
       exposes: {
-        './TodoList': './src/components/TodoList',
+        './TodoListWebComponent': './src/TodoListWebComponent',
       },
       shared: {
         react: {

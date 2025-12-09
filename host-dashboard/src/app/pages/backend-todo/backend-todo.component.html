@@ -1,0 +1,42 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Backend ToDo List</h1>
+    <p>Remote React component with Express.js backend integration</p>
+  </div>
+
+  <div class="remote-info">
+    <div class="info-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>React component • Express.js REST API • Data fetched from Node.js backend</span>
+    </div>
+  </div>
+
+  <div class="remote-container" *ngIf="!hasError">
+    <div #todoContainer [class.loading]="isLoading"></div>
+  </div>
+
+  <div class="instructions" *ngIf="hasError">
+    <h3>Setup Instructions</h3>
+    <p>{{ errorMessage }}</p>
+    <ol>
+      <li>Navigate to the remote-todo directory and ensure it's running:
+        <ul>
+          <li>Run: <code>npm start</code></li>
+          <li>Should be on port 3001</li>
+        </ul>
+      </li>
+      <li>Navigate to the todo-backend directory and start Express:
+        <ul>
+          <li>Install dependencies: <code>npm install</code></li>
+          <li>Run: <code>npm start</code> or <code>npm run dev</code> for development mode</li>
+          <li>Should be on port 5000</li>
+        </ul>
+      </li>
+      <li>Refresh this page</li>
+    </ol>
+  </div>
+</div>

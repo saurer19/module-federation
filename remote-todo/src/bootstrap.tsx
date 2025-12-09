@@ -7,8 +7,9 @@ import { queryClient } from './lib/queryClient';
 import { routeTree } from './routeTree';
 import './styles/app.css';
 
-// Register the Web Component for Module Federation
+// Register the Web Components for Module Federation
 import './TodoListWebComponent';
+import './TodoListBackendWebComponent';
 
 // Create router instance
 const router = createRouter({ routeTree });

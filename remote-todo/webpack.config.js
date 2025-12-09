@@ -57,6 +57,7 @@ module.exports = {
       filename: 'remoteEntry.js',
       exposes: {
         './TodoListWebComponent': './src/TodoListWebComponent',
+        './TodoListBackendWebComponent': './src/TodoListBackendWebComponent',
       },
       shared: {
         react: {

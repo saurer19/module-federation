@@ -9,9 +9,10 @@ This dashboard demonstrates a micro-frontend architecture using Module Federatio
 ## Features
 
 - **Angular 17** with standalone components
-- **Native Federation** (esbuild-based)
+- **Webpack Module Federation** integration
 - Responsive dashboard layout with sidebar navigation
-- Multiple pages: Home, ToDo (remote), About
+- Multiple pages: Home, ToDo (remote), Backend ToDo, About
+- JWT Authentication with Express backend
 - Modern UI with gradient styling
 - Clean and professional design
 
@@ -20,7 +21,7 @@ This dashboard demonstrates a micro-frontend architecture using Module Federatio
 ### Host Application
 - **Framework**: Angular 17
 - **Port**: 4200
-- **Federation**: Native Federation with esbuild
+- **Federation**: Webpack Module Federation (dynamic loading)
 - **Role**: Main shell and navigation
 
 ### Remote Application
@@ -53,14 +54,12 @@ ng serve
 
 ## Module Federation Setup
 
-The host is configured to consume the remote ToDo application:
+The host dynamically loads the remote ToDo application using Webpack Module Federation:
 
-### federation.config.js
-```javascript
-remotes: {
-  'remoteTodo': 'http://localhost:3001/remoteEntry.json',
-}
-```
+- Remote modules are loaded via script tags at runtime
+- The `remoteTodo` container is initialized with Webpack's share scope
+- Web components are registered and embedded in Angular components
+- No static federation configuration required
 
 ## Running with Remote
 
@@ -108,13 +107,16 @@ host-dashboard/
 │   │   ├── pages/
 │   │   │   ├── home/               # Home page
 │   │   │   ├── todo/               # Remote ToDo integration
+│   │   │   ├── backend-todo/       # Backend-connected ToDo
 │   │   │   └── about/              # About page
+│   │   ├── services/
+│   │   │   ├── auth.service.ts     # JWT authentication
+│   │   │   └── todo.service.ts     # Todo state management
 │   │   ├── app.component.*
 │   │   ├── app.config.ts
 │   │   └── app.routes.ts
 │   ├── styles.css                  # Global styles
 │   └── index.html
-├── federation.config.js            # Module Federation config
 ├── angular.json
 └── package.json
 ```
@@ -123,9 +125,10 @@ host-dashboard/
 
 - Angular 17
 - TypeScript
-- Native Federation
+- Webpack Module Federation
 - CSS3
 - RxJS
+- JWT Authentication
 
 ## Development
 
@@ -161,8 +164,8 @@ ng serve --port 4201
 ## Further Help
 
 - [Angular CLI Documentation](https://angular.io/cli)
-- [Module Federation Documentation](https://module-federation.github.io/)
-- [Native Federation Documentation](https://www.npmjs.com/package/@angular-architects/native-federation)
+- [Webpack Module Federation Documentation](https://webpack.js.org/concepts/module-federation/)
+- [Module Federation Examples](https://github.com/module-federation/module-federation-examples)
 
 ## License
 

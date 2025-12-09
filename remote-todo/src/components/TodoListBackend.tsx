@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import TodoList from './TodoList';
 import './TodoList.css';
 
 interface Todo {
@@ -18,7 +19,6 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
   authToken
 }) => {
   const [todos, setTodos] = useState<Todo[]>([]);
-  const [newTodoText, setNewTodoText] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -61,11 +61,7 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
   }, [backendUrl]);
 
   // Add a new todo
-  const handleAddTodo = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!newTodoText.trim()) return;
-
+  const handleAddTodo = async (newTodo: Todo) => {
     try {
       const headers: HeadersInit = {
         'Content-Type': 'application/json',
@@ -78,8 +74,8 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
         method: 'POST',
         headers,
         body: JSON.stringify({
-          text: newTodoText,
-          completed: false,
+          text: newTodo.text,
+          completed: newTodo.completed,
         }),
       });
 
@@ -93,20 +89,16 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const newTodo = await response.json();
-      setTodos([...todos, newTodo]);
-      setNewTodoText('');
+      const createdTodo = await response.json();
+      setTodos([...todos, createdTodo]);
     } catch (err) {
       console.error('Failed to add todo:', err);
       setError(err instanceof Error ? err.message : 'Failed to add todo');
     }
   };
 
-  // Toggle todo completion
-  const handleToggleTodo = async (id: number) => {
-    const todo = todos.find(t => t.id === id);
-    if (!todo) return;
-
+  // Update a todo
+  const handleUpdateTodo = async (id: number, updates: Partial<Todo>) => {
     try {
       const headers: HeadersInit = {
         'Content-Type': 'application/json',
@@ -118,9 +110,7 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
       const response = await fetch(`${backendUrl}/${id}`, {
         method: 'PUT',
         headers,
-        body: JSON.stringify({
-          completed: !todo.completed,
-        }),
+        body: JSON.stringify(updates),
       });
 
       if (!response.ok) {
@@ -197,7 +187,7 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
   }
 
   return (
-    <div className="todo-container">
+    <div>
       <div className="backend-info">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="12" cy="12" r="10"></circle>
@@ -208,45 +198,12 @@ const TodoListBackend: React.FC<TodoListBackendProps> = ({
         {authToken && <span style={{marginLeft: '10px', color: '#10b981'}}>🔒 Authenticated</span>}
       </div>
 
-      <form onSubmit={handleAddTodo} className="todo-form">
-        <input
-          type="text"
-          value={newTodoText}
-          onChange={(e) => setNewTodoText(e.target.value)}
-          placeholder="What needs to be done?"
-          className="todo-input"
-        />
-        <button type="submit" className="add-button">
-          Add Todo
-        </button>
-      </form>
-
-      {todos.length === 0 ? (
-        <div className="empty-state">
-          <p>No todos yet. Add one above!</p>
-        </div>
-      ) : (
-        <ul className="todo-list">
-          {todos.map((todo) => (
-            <li key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
-              <input
-                type="checkbox"
-                checked={todo.completed}
-                onChange={() => handleToggleTodo(todo.id)}
-                className="todo-checkbox"
-              />
-              <span className="todo-text">{todo.text}</span>
-              <button
-                onClick={() => handleDeleteTodo(todo.id)}
-                className="delete-button"
-                aria-label="Delete todo"
-              >
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <TodoList
+        todos={todos}
+        onTodoAdd={handleAddTodo}
+        onTodoUpdate={handleUpdateTodo}
+        onTodoDelete={handleDeleteTodo}
+      />
 
       <div className="todo-footer">
         <span className="todo-count">

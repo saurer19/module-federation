@@ -76,11 +76,11 @@ This project demonstrates a modern cross-framework integration using **Web Compo
 ### 1. host-dashboard (Angular)
 Module Federation host application with:
 - Angular 17 with standalone components
-- Native Federation (esbuild) for Angular-to-Angular federation
+- Webpack Module Federation (dynamic loading)
 - TodoService for state management (RxJS BehaviorSubject)
-- Dynamic script loading for Webpack remotes
+- JWT authentication with Express backend
 - Dashboard layout with sidebar navigation
-- Three pages: Home, ToDo, About
+- Pages: Home, ToDo, Backend ToDo, About
 
 **Location**: `./host-dashboard/`
 
@@ -156,7 +156,7 @@ npm start
 
 ### Host Configuration (Angular)
 
-The Angular host uses **dynamic script loading** rather than static remote configuration, because Native Federation (esbuild) and Webpack Module Federation are incompatible in the config file.
+The Angular host uses **dynamic script loading** to load Webpack Module Federation remotes at runtime.
 
 ```typescript
 // host-dashboard/src/app/pages/todo/todo.component.ts
@@ -251,9 +251,8 @@ Module Federation/
 │   │   │       │   ├── todo.component.ts
 │   │   │       │   └── todo.component.html
 │   │   │       └── about/
-│   │   ├── main.ts                    # initFederation()
+│   │   ├── main.ts                    # Bootstrap Angular
 │   │   └── styles.css
-│   ├── federation.config.js           # Native Federation config
 │   └── package.json
 │
 ├── remote-todo/                       # React remote application
@@ -291,8 +290,9 @@ Module Federation/
 ### Host Dashboard
 - Angular 17 (standalone components)
 - TypeScript
-- Native Federation (esbuild)
+- Webpack Module Federation (dynamic loading)
 - RxJS (BehaviorSubject for state)
+- JWT Authentication
 - Web Components API (consumer)
 
 ### Remote ToDo
@@ -361,9 +361,10 @@ This project includes comprehensive documentation for creating a 10-minute Modul
 
 ### Official Documentation
 - [Module Federation Documentation](https://module-federation.github.io/)
-- [Angular Native Federation](https://www.npmjs.com/package/@angular-architects/native-federation)
 - [Webpack Module Federation](https://webpack.js.org/concepts/module-federation/)
 - [Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components)
+- [Angular Documentation](https://angular.io/)
+- [React Documentation](https://react.dev/)
 - [TanStack Router](https://tanstack.com/router)
 - [TanStack Query](https://tanstack.com/query)
 

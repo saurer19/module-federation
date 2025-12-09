@@ -18,8 +18,8 @@ const USERS = [
     id: 1,
     username: 'admin',
     password: bcrypt.hashSync('admin123', 10), // Password: admin123
-    name: 'Admin User',
-    email: 'admin@example.com',
+    name: 'Gabriel Rivas',
+    email: 'me@gabrielrivas.dev',
     role: 'admin'
   },
   {

@@ -16,21 +16,32 @@
     <div class="architecture-section">
       <div class="arch-item">
         <h3>Host Application (Angular)</h3>
-        <p>This dashboard serves as the host application, built with Angular 17. It provides the main shell and navigation.</p>
+        <p>This dashboard serves as the host application, built with Angular 17. It provides the main shell, navigation, and JWT authentication.</p>
         <ul>
           <li>Port: 4200</li>
           <li>Framework: Angular 17</li>
-          <li>Federation: Native Federation (esbuild)</li>
+          <li>Federation: Webpack Module Federation (dynamic loading)</li>
         </ul>
       </div>
 
       <div class="arch-item">
         <h3>Remote Application (React)</h3>
-        <p>The ToDo application is a remote built with React. It's independently developed and deployed.</p>
+        <p>The ToDo application is a remote built with React. It's independently developed and deployed as web components.</p>
         <ul>
           <li>Port: 3001</li>
           <li>Framework: React 18</li>
           <li>Federation: Webpack Module Federation</li>
+          <li>Exposes: TodoList and TodoListBackend web components</li>
+        </ul>
+      </div>
+
+      <div class="arch-item">
+        <h3>Backend Services</h3>
+        <p>Express-based backend services providing authentication and data persistence.</p>
+        <ul>
+          <li>Auth Backend: Port 4000 (JWT authentication)</li>
+          <li>Todo Backend: Port 5000 (Todo CRUD operations)</li>
+          <li>Database: PostgreSQL</li>
         </ul>
       </div>
     </div>
@@ -60,8 +71,11 @@
       <span class="tech-badge">Angular 17</span>
       <span class="tech-badge">React 18</span>
       <span class="tech-badge">TypeScript</span>
-      <span class="tech-badge">Webpack 5</span>
-      <span class="tech-badge">Native Federation</span>
+      <span class="tech-badge">Webpack Module Federation</span>
+      <span class="tech-badge">Web Components</span>
+      <span class="tech-badge">Express.js</span>
+      <span class="tech-badge">PostgreSQL</span>
+      <span class="tech-badge">JWT</span>
       <span class="tech-badge">CSS3</span>
     </div>
   </div>
